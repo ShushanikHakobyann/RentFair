@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentFair Yerevan — Rental Price Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">R</span>
+      <span>rentfair<span class="brand-city"> / YEREVAN</span></span>
+    </a>
+
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#about">About</a>
+      <a href="#calculator">Price estimator</a>
+      <a href="#districts">District insights</a>
+    </nav>
+
+    <a class="nav-cta" href="#calculator">Check a rental <span>↗</span></a>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          YEREVAN RENTAL MARKET INTELLIGENCE
+        </div>
+
+        <h1>Know what a<br><em>fair rent</em> looks like.</h1>
+
+        <p class="hero-sub">
+          Data-driven rental price estimates for Yerevan.
+          Compare an asking price with an estimated market value
+          before you make a decision.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-btn" href="#calculator">Estimate a rental <span>→</span></a>
+          <a class="text-btn" href="#districts">Explore market data ↓</a>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-icon">✳</span>
+          Independent market insights. Clearer rental decisions.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+
+        <div class="floating-card main-float">
+          <div class="float-top">
+            <span>MARKET SNAPSHOT</span>
+            <span class="live-dot">● DEMO</span>
+          </div>
+
+          <div class="float-label">Yerevan · average monthly rent</div>
+          <div class="float-value" id="hero-average">— <small>AMD</small></div>
+
+          <div class="float-bottom">
+            <span class="mini-bars">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span>Sample dataset</span>
+          </div>
+        </div>
+
+        <div class="floating-card side-float">
+          <div class="side-icon">⌖</div>
+          <div>
+            <b>12 districts</b>
+            <small>Market coverage</small>
+          </div>
+        </div>
+
+        <div class="map-art">
+          <div class="map-grid"></div>
+          <div class="map-road road-a"></div>
+          <div class="map-road road-b"></div>
+          <div class="map-road road-c"></div>
+          <span class="map-pin pin-a">⌖</span>
+          <span class="map-pin pin-b">⌖</span>
+          <span class="map-pin pin-c">⌖</span>
+          <span class="map-caption">YEREVAN · ARMENIA</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT SECTION (NEW) -->
+    <section class="about-section section" id="about">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ABOUT RENTFAIR</div>
+          <h2>Making rental decisions <em>more transparent.</em></h2>
+        </div>
+
+        <p>
+          RentFair Yerevan is a machine-learning-based prototype
+          designed to help people understand rental prices and
+          evaluate apartment listings across Yerevan.
+        </p>
+      </div>
+
+      <div class="about-content">
+
+        <div>
+          <h3>Our mission</h3>
+          <p>
+            Finding a reasonably priced apartment can be challenging.
+            RentFair aims to make rental price information easier
+            to understand by comparing advertised rents with
+            estimated property values.
+          </p>
+        </div>
+
+        <div>
+          <h3>Our approach</h3>
+          <p>
+            The platform uses property characteristics, district
+            information and a Random Forest machine-learning model
+            to generate estimated rental prices and identify
+            potentially unusual listings.
+          </p>
+        </div>
+
+        <div>
+          <h3>Our goal</h3>
+          <p>
+            To support more informed rental decisions through
+            accessible data analysis and transparent price comparisons.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="about-disclaimer">
+        Current prototype uses synthetic demonstration data.
+        Estimates do not represent verified rental market prices.
+      </p>
+
+    </section>
+
+
+    <!-- STATISTICS SECTION -->
+    <section class="stats-strip">
+      <div>
+        <span class="stat-number" id="listing-count">—</span>
+        <span class="stat-label">Sample listings</span>
+      </div>
+
+      <div>
+        <span class="stat-number" id="district-count">—</span>
+        <span class="stat-label">Yerevan districts</span>
+      </div>
+
+      <div>
+        <span class="stat-number" id="median-rent">—</span>
+        <span class="stat-label">Median rent · AMD</span>
+      </div>
+
+      <div>
+        <span class="stat-number">ML</span>
+        <span class="stat-label">Data-assisted estimates</span>
+      </div>
+    </section>
+
+
+    <!-- PRICE ESTIMATOR -->
+    <section class="calculator-section section" id="calculator">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / PRICE ESTIMATOR</div>
+          <h2>Is this rent <em>fair?</em></h2>
+        </div>
+
+        <p>
+          Enter a few details to compare the advertised price with
+          our model's estimated rent for a similar property.
+        </p>
+      </div>
+
+      <div class="calculator-layout">
+
+        <form id="estimate-form" class="form-card">
+
+          <div class="form-title">
+            <span class="form-icon">⌂</span>
+            <div>
+              <b>Property details</b>
+              <small>Tell us about the apartment</small>
+            </div>
+          </div>
+
+          <label for="district">Yerevan district</label>
+          <select id="district" required></select>
+
+          <div class="form-row">
+            <div>
+              <label for="rooms">Number of rooms</label>
+              <select id="rooms">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="area">Area (m²)</label>
+              <input id="area" type="number" min="11" max="500" value="65" required>
+            </div>
+          </div>
+
+          <label for="rent">Advertised monthly rent (AMD)</label>
+
+          <div class="input-wrap">
+            <input id="rent" type="number" min="1" value="450000" required>
+            <span>AMD</span>
+          </div>
+
+          <button class="primary-btn submit-btn" type="submit">
+            Calculate fair price <span>→</span>
+          </button>
+
+          <p class="form-disclaimer">
+            Estimates are indicative and depend on the quality
+            and representativeness of the available data.
+          </p>
+
+        </form>
+
+
+        <!-- RESULT CARD -->
+        <div class="result-card" id="result-card">
+
+          <div class="result-empty" id="result-empty">
+            <div class="result-symbol">↗</div>
+            <div class="eyebrow">YOUR ESTIMATE</div>
+
+            <h3>Your result will<br>appear here.</h3>
+
+            <p>
+              Complete the property details and calculate
+              an estimated fair monthly rent.
+            </p>
+
+            <div class="result-line"></div>
+
+            <div class="result-foot">
+              <span>MODEL-BASED ANALYSIS</span>
+              <span>RENTFAIR / YVN</span>
+            </div>
+          </div>
+
+          <div class="result-content hidden" id="result-content">
+
+            <div class="result-top">
+              <span class="eyebrow">ESTIMATED FAIR MONTHLY RENT</span>
+              <span class="result-check">✓</span>
+            </div>
+
+            <div class="result-price" id="fair-price">— <small>AMD</small></div>
+
+            <div class="result-status" id="result-status"></div>
+
+            <div class="comparison">
+              <div>
+                <span>Advertised price</span>
+                <b id="advertised-price">—</b>
+              </div>
+
+              <div>
+                <span>Difference</span>
+                <b id="difference">—</b>
+              </div>
+
+              <div>
+                <span>District z-score</span>
+                <b id="zscore">—</b>
+              </div>
+            </div>
+
+            <div class="risk-box hidden" id="risk-box">
+              <b>Review indicators</b>
+              <ul id="risk-list"></ul>
+            </div>
+
+            <p class="result-disclaimer" id="result-note"></p>
+
+            <button class="reset-btn" id="reset-btn" type="button">
+              ↻ New estimate
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- DISTRICT INSIGHTS -->
+    <section class="district-section section" id="districts">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">02 / LOCAL MARKET</div>
+          <h2>Yerevan, district <em>by district.</em></h2>
+        </div>
+
+        <p>
+          Explore the average asking rents represented in the
+          current dataset. Values are descriptive, not official
+          market benchmarks.
+        </p>
+      </div>
+
+      <div class="district-panel">
+
+        <div class="panel-header">
+          <div>
+            <b>Average monthly rent</b>
+            <small>By district · AMD</small>
+          </div>
+
+          <span class="panel-tag">SAMPLE DATA</span>
+        </div>
+
+        <div id="district-chart" class="district-chart">
+          <div class="loading">Loading district statistics…</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- METHODOLOGY SECTION -->
+    <section class="method-section">
+
+      <div class="method-copy">
+        <div class="eyebrow">03 / HOW IT WORKS</div>
+        <h2>More context.<br><em>Better decisions.</em></h2>
+
+        <p>
+          RentFair combines property characteristics and
+          district-level listing data to provide a reference
+          estimate. It is designed as a decision-support tool,
+          not a substitute for an independent property inspection.
+        </p>
+      </div>
+
+      <div class="method-steps">
+
+        <div>
+          <span>01</span>
+          <b>Property data</b>
+          <p>District, rooms and floor area describe the property.</p>
+        </div>
+
+        <div>
+          <span>02</span>
+          <b>Model estimation</b>
+          <p>A machine-learning model estimates rent from comparable sample records.</p>
+        </div>
+
+        <div>
+          <span>03</span>
+          <b>Price comparison</b>
+          <p>Statistical indicators highlight prices that may deserve closer review.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="brand" href="#">
+      <span class="brand-mark">R</span>
+      <span>rentfair<span class="brand-city"> / YEREVAN</span></span>
+    </a>
+
+    <span>PROJECT S5 · RENTAL MARKET FAIR-PRICE ESTIMATOR</span>
+    <span>Prototype · Armenia</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+
+</body>
+
+</html>
